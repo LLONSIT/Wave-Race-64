@@ -40,7 +40,6 @@ extern s16 D_800DAB68;
 extern struct UnkStruct_801C3C54 D_801B2F20;
 extern struct RiderStruct D_801C2C2C[];
 extern struct UnkStruct_801C4000 D_801C4000;
-extern struct UnkStruct_801C3C60 D_801C3C60[];
 extern s32 D_800D9914;
 extern s32 D_800D48DC;
 extern s32 D_800D9680[2][3];

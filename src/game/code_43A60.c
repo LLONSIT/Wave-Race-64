@@ -26,7 +26,6 @@ void func_800890B4(void);
 
 extern s32 D_800D48DC;
 extern s32 D_801C26C0[];
-extern struct unk_D_801C3C60 D_801C3C60[];
 extern s32 D_801C4100[];
 extern s32 D_800D476C;
 extern s32 D_800D4770;

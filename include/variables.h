@@ -391,5 +391,11 @@ extern WipeGfxPair D_80226CF4[];
 extern Gfx D_106F5B0[];
 extern Mtx D_7001300[];
 extern Mtx D_7001340[];
+extern struct UnkStruct_801C3C60 D_801C3C60[];
+extern UiMessageTexture D_802263C0[];
+extern UiMessageTexture D_802264F8[];
+extern UiMessageTexture D_80226568[];
+extern UiMessageTexture D_80226890[];
+extern UiMessageTexture D_80226A48[];
 
 #endif /* VARIABLES_H */

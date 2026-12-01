@@ -18,15 +18,73 @@ typedef struct UnkStruct_8008962C_s {
 } UnkStruct_8008962C; // Might be the same as UnkStruct_801CEFF8
 
 typedef struct UnkStruct_801CB058_s {
-    /* 0x000 */ char pad0[0x88];
+    /* 0x000 */ s32 unk0;
+    /* 0x004 */ s32 unk4;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ s32 unk14;
+    /* 0x018 */ s32 unk18;
+    /* 0x01C */ s32 unk1C;
+    /* 0x020 */ s32 unk20;
+    /* 0x024 */ s32 unk24;
+    /* 0x028 */ s32 unk28;
+    /* 0x02C */ s32 unk2C;
+    /* 0x030 */ s32 unk30;
+    /* 0x034 */ s32 unk34;
+    /* 0x038 */ s32 unk38;
+    /* 0x03C */ s32 unk3C;
+    /* 0x040 */ s32 unk40;
+    /* 0x044 */ s32 unk44;
+    /* 0x048 */ s32 unk48;
+    /* 0x04C */ s32 unk4C;
+    /* 0x050 */ s32 unk50;
+    /* 0x054 */ s32 unk54;
+    /* 0x058 */ s32 unk58;
+    /* 0x05C */ s32 unk5C;
+    /* 0x060 */ s32 unk60;
+    /* 0x064 */ char pad64[0x4];
+    /* 0x068 */ s32 unk68;
+    /* 0x06C */ s32 unk6C;
+    /* 0x070 */ s32 unk70;
+    /* 0x074 */ char pad74[0x4];
+    /* 0x078 */ s32 unk78;
+    /* 0x07C */ s32 unk7C;
+    /* 0x080 */ char pad80[0x8];
     /* 0x088 */ s32 unk88;
     /* 0x08C */ s32 unk8C;
     /* 0x090 */ s32 unk90;
     /* 0x094 */ s32 unk94;
     /* 0x098 */ s32 unk98;
     /* 0x09C */ s32 unk9C;
-    /* 0x0A0 */ char padA0[0x70]; /* maybe part of unk9C[0x1D]? */
-} UnkStruct_801CB058;             /* size = 0x110 */
+    /* 0x0A0 */ s32 unkA0;
+    /* 0x0A4 */ char padA4[0x4];
+    /* 0x0A8 */ s32 unkA8;
+    /* 0x0AC */ f32 unkAC;
+    /* 0x0B0 */ f32 unkB0;
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ s32 unkB8;
+    /* 0x0BC */ s32 unkBC;
+    /* 0x0C0 */ s32 unkC0;
+    /* 0x0C4 */ char padC4[0x8];
+    /* 0x0CC */ s32 unkCC;
+    /* 0x0D0 */ s32 unkD0;
+    /* 0x0D4 */ s32 unkD4;
+    /* 0x0D8 */ s32 unkD8;
+    /* 0x0DC */ s32 unkDC;
+    /* 0x0E0 */ s32 unkE0;
+    /* 0x0E4 */ s32 unkE4;
+    /* 0x0E8 */ s32 unkE8;
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ s32 unkF0;
+    /* 0x0F4 */ s32 unkF4;
+    /* 0x0F8 */ s32 unkF8;
+    /* 0x0FC */ f32 unkFC;
+    /* 0x100 */ f32 unk100;
+    /* 0x104 */ f32 unk104;
+    /* 0x108 */ f32 unk108;
+    /* 0x10C */ s32 unk10C;
+} UnkStruct_801CB058; /* size = 0x110 */
 
 typedef struct UnkStruct_801C41A0_s {
     f32 fwork[0xD0];
@@ -396,7 +454,39 @@ Gfx* Draw_WaterEffects(Gfx* gdl) {
     return gdl;
 }
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_43DA0/func_800916B4.s")
+Gfx* func_800916B4(Gfx* gdl) {
+    SysUtils_LightsSetSource(&((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_35D0[D_800DAB2C],
+                             D_801CB058[D_800DAB2C].unkC, D_801CB058[D_800DAB2C].unk10, D_801CB058[D_800DAB2C].unk14,
+                             D_801CB058[D_800DAB2C].unk0, D_801CB058[D_800DAB2C].unk4, D_801CB058[D_800DAB2C].unk8,
+                             D_801CB058[D_800DAB2C].unkAC, D_801CB058[D_800DAB2C].unkB0, D_801CB058[D_800DAB2C].unkB4);
+    SysUtils_LightsSetSource(&((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C],
+                             D_801CB058[D_800DAB2C].unkD8, D_801CB058[D_800DAB2C].unkDC, D_801CB058[D_800DAB2C].unkE0,
+                             D_801CB058[D_800DAB2C].unkCC, D_801CB058[D_800DAB2C].unkD0, D_801CB058[D_800DAB2C].unkD4,
+                             D_801CB058[D_800DAB2C].unkFC, D_801CB058[D_800DAB2C].unk100,
+                             D_801CB058[D_800DAB2C].unk104);
+    if (gCourseID == TWILIGHT_CITY) {
+        D_801C3C58 = &D_801C3C60[D_800DAB2C].unk0;
+        if (D_801C3C58->unk78 != 0) {
+            gSPNumLights(gdl++, NUMLIGHTS_2);
+            gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_35D0[D_800DAB2C].l[0], 1);
+            gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C].l[0], 2);
+            gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C].a, 3);
+        } else {
+            gSPNumLights(gdl++, NUMLIGHTS_1);
+            gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_35D0[D_800DAB2C].l[0], 1);
+            gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C].a, 2);
+        }
+    } else {
+        gSPNumLights(gdl++, NUMLIGHTS_1);
+        gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C].l[0], 1);
+        gSPLight(gdl++, &((SceneRenderState*) &D_801C43F8)[D_8011F8E0].unk_3600[D_800DAB2C].a, 2);
+    }
+    gDPPipeSync(gdl++);
+    gDPSetFogColor(gdl++, D_801CB058[D_800DAB2C].unk48, D_801CB058[D_800DAB2C].unk4C, D_801CB058[D_800DAB2C].unk50,
+                   D_801CB058[D_800DAB2C].unk54);
+    gSPFogPosition(gdl++, D_801CB058[D_800DAB2C].unk78, D_801CB058[D_800DAB2C].unk7C);
+    return gdl;
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_43DA0/func_80091CD8.s")
 

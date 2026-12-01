@@ -200,7 +200,8 @@ typedef struct {
     /* 0x6C */ s32 unk6C;
     /* 0x70 */ s32 unk70;
     /* 0x74 */ s32 unk74;
-    /* 0x78 */ char pad78[0x14]; /* maybe part of unk74[6]? */
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ char pad7C[0x10];
     /* 0x8C */ s32 unk8C;
     /* 0x90 */ s32 unk90;
     /* 0x94 */ s32 unk94;
@@ -1137,5 +1138,45 @@ typedef struct WipeGfxPair {
     Gfx* unkGfx1;
     Gfx* unkGfx2;
 } WipeGfxPair;
+
+typedef struct SceneRenderState {
+    /* 0x0000 */ Vtx unk_00[7];
+    /* 0x0070 */ Vtx unk_70[7];
+    /* 0x00E0 */ Vtx unk_E0[7];
+    /* 0x0150 */ Vtx unk_150[7];
+    /* 0x01C0 */ Vtx unk_1C0[7];
+    /* 0x0230 */ Vtx unk_230[7];
+    /* 0x02A0 */ Vtx unk_2A0[3];
+    /* 0x02D0 */ Vtx unk2D0[4];
+    /* 0x0310 */ Vtx unk_310[4];
+    /* 0x0350 */ Vtx unk_350[4 * 10];
+    /* 0x05D0 */ Mtx unk_5D0[192];
+    /* 0x35D0 */ Lights1 unk_35D0[2];
+    /* 0x3600 */ Lights1 unk_3600[2];
+} SceneRenderState; /* size = 0x3630 */
+
+typedef struct UnkStruct_801BFD78_s {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ s32 unk3C;
+} UnkStruct_801BFD78; /* size = 0x40 */
+
+typedef struct UiMessageTexture {
+    u8* textureDataPtr;
+    s32 pixelWidth;
+} UiMessageTexture; // size = 0x8
 
 #endif /* STRUCTS_H */

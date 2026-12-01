@@ -1249,4 +1249,5 @@ void func_8006E3A8(void) {
     }
 }
 
+// Big function
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_24B00/func_8006E674.s")
