@@ -294,8 +294,65 @@ void func_801E76C0(FadeTransition* fade) {
     }
 }
 
-// https://decomp.me/scratch/udOjy 86.02%
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/wr64_fade/func_801E7908.s")
+Gfx* func_801E7908(Gfx* dList) {
+    FadeTransition* transition = &sCurrentFadeTransitionProps;
+
+    if ((transition->state == 0) || (D_80228A14 == 0)) {
+        return dList;
+    } else if (D_80228A30 != D_80228A36) {
+        return dList;
+    }
+
+    switch (transition->state) {
+        case 1:
+        case 2:
+            if (gPlayers == ONE_PLAYER) {
+                dList = func_801E7C58(dList, 8U, 0x14U, 0x136U, 0xDAU, D_80228A20, D_80228A22, D_80228A24, D_80228A26);
+            } else {
+                dList = func_801E7C58(dList, 8U, 0xCU, 0x136U, 0xE4U, D_80228A20, D_80228A22, D_80228A24, D_80228A26);
+            }
+            break;
+
+        case 3:
+        case 7:
+            if (gPlayers == ONE_PLAYER) {
+                dList = func_801E7C58(dList, 8U, 0x14U, 0x136U, 0xDAU, D_80228A20, D_80228A22, D_80228A24, D_80228A26);
+            } else {
+                dList = func_801E7C58(dList, 8U, 0xCU, 0x136U, 0xE4U, D_80228A20, D_80228A22, D_80228A24, D_80228A26);
+            }
+            break;
+
+        case 4:
+        case 5:
+        case 6: {
+            WipeGfxPair* var_a2;
+            Gfx* var_a3;
+            Gfx* var_t1;
+
+            gDPHalf1(dList++, D_80228A34);
+            gSPMatrix(dList++, D_7001300, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+            gSPMatrix(dList++, D_7001340, G_MTX_NOPUSH | G_MTX_LOAD);
+            gSPDisplayList(dList++, D_106F5B0);
+
+            if (D_80228A1C == 0) {
+                var_a2 = &D_80226CE4[D_80228A18 & 1];
+            } else {
+                var_a2 = &D_80226CF4[D_80228A18 & 1];
+            }
+
+            var_a3 = var_a2->unkGfx1;
+            var_t1 = var_a2->unkGfx2;
+            gDPPipeSync(dList++);
+            gSPDisplayList(dList++, var_a3);
+            gDPPipeSync(dList++);
+            gDPSetRenderMode(dList++, G_RM_PASS, G_RM_XLU_SURF2);
+            gDPSetScissor(dList++, G_SC_NON_INTERLACE, 0, 0, 320 - 1, 240 - 1);
+            gSPDisplayList(dList++, var_t1);
+        }
+    }
+
+    return dList;
+}
 
 Gfx* func_801E7C58(Gfx* dList, u32 ulx, u32 uly, u32 lrx, u32 lry, u32 r, u32 g, u32 b, u32 a) {
     if (r > 255) {

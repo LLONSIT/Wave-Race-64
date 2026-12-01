@@ -1133,4 +1133,9 @@ typedef struct UnkStruct_801DBF68 {
     UnkStruct_801DBF68_s0 unk0[4];
 } UnkStruct_801DBF68;
 
+typedef struct WipeGfxPair {
+    Gfx* unkGfx1;
+    Gfx* unkGfx2;
+} WipeGfxPair;
+
 #endif /* STRUCTS_H */

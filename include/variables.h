@@ -9,6 +9,7 @@
 #include "global.h"
 #include "wr64dma.h"
 #include "structs.h"
+#include "wr64fade.h"
 
 // Used in game_1050, game_4C750
 extern s32 D_80151950;
@@ -374,5 +375,21 @@ extern UnkStruct_801DC0AC D_80225D94;
 extern UnkStruct_801DBF68_s0 D_80225E0C;
 extern DemoActorPose D_802281C4;
 extern s32 D_80228114;
+extern s16 D_80228A30;
+extern s16 D_80228A32;
+extern s16 D_80228A36;
+extern s16 D_80228A14;
+extern s16 D_80228A18;
+extern s16 D_80228A1C;
+extern s16 D_80228A20;
+extern s16 D_80228A22;
+extern s16 D_80228A24;
+extern s16 D_80228A26;
+extern FadeTransition sFadeTransitionDefaultProps;
+extern WipeGfxPair D_80226CE4[];
+extern WipeGfxPair D_80226CF4[];
+extern Gfx D_106F5B0[];
+extern Mtx D_7001300[];
+extern Mtx D_7001340[];
 
 #endif /* VARIABLES_H */
