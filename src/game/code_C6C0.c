@@ -21,7 +21,7 @@ typedef struct UnkStruct_80052C6C_2_s {
     /* 0x14 */ Vec3f unk14;
 } UnkStruct_80052C6C_2; /* size = 0x24 */
 
-struct UnkStruct_80052480 {
+typedef struct UnkStruct_80052480 {
     /* 0x00 */ s8 unk0;
     /* 0x01 */ s8 unk1;
     /* 0x02 */ s8 unk2;
@@ -42,7 +42,7 @@ struct UnkStruct_80052480 {
     /* 0x1A */ char pad1A[1];
     /* 0x1B */ s8 unk1B;
     s8 unk1C;
-}; /* size = 0x1C */
+} UnkStruct_80052480; /* size = 0x1C */
 
 struct UnkStruct_801C2938 {
     char pad0[4];
@@ -353,9 +353,171 @@ void func_80061184(UnkStruct_80192690*);
 void func_80080400(void);
 Gfx* func_800694B8(Gfx*, s32);
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_80051EC0.s")
+extern Vec3f D_800D4840[];
+extern Vec3f D_800D48D0[];
 
-void func_80052480(s32 arg0, struct UnkStruct_80052480* arg1) {
+void func_80051EC0(s32 arg0, s32 arg1) {
+    char pad2C[0x2C];
+    f32 sp58;
+    f32 sp54;
+    f32 sp50;
+    f32 sp4C;
+    f32 sp48;
+    f32 sp44;
+    f32 sp40;
+    f32 sp3C;
+    f32 sp38;
+    f32 sp34;
+    f32 sp30;
+    f32 sp2C;
+    f32 sp28;
+    f32 sp24;
+    f32 sp20;
+    f32 sp1C;
+    f32 sp18;
+    f32 sp14;
+    UnkStruct_80192690* temp_v0;
+    UnkStruct_8004B0F8_1* var_v1;
+    Vec3f* var_a2;
+    f32 temp_fv0;
+    f32 temp_fa1;
+    f32 temp_fs0;
+    f32 temp_ft1;
+    f32 temp_ft3;
+    f32 temp_ft4;
+    f32 temp_ft5;
+    f32 temp_fa0;
+    f32 temp_fv1;
+
+    arg0 = (s32) (temp_v0 = &D_80192690[arg0]) + 0x90;
+
+    temp_ft4 = temp_v0->unk44.x;
+    temp_ft5 = temp_v0->unk44.y;
+    temp_fs0 = temp_v0->unk44.z;
+    temp_fa0 = temp_v0->unk84;
+    temp_fv1 = temp_v0->unk88;
+    temp_fv0 = temp_v0->unk8C;
+
+    sp58 = *(f32*) (arg0 + 0x48) - temp_fs0;
+    sp54 = *(f32*) (arg0 + 0x40) - temp_ft4;
+    sp50 = *(f32*) (arg0 + 0x44) - temp_ft5;
+
+    if (((sp58 * temp_fv0) + ((temp_fa0 * sp54) + (temp_fv1 * sp50))) < 0.0f) {
+        goto label;
+    }
+
+    if ((arg1 && arg1) && arg1) {} // FAKE ?
+
+    sp34 = *(f32*) (arg0 + 0xA8) - temp_fs0;
+    sp30 = *(f32*) (arg0 + 0xA0) - temp_ft4;
+    sp2C = *(f32*) (arg0 + 0xA4) - temp_ft5;
+
+    if (((sp34 * temp_fv0) + ((temp_fa0 * sp30) + (temp_fv1 * sp2C))) < 0.0f) {
+        goto label;
+    }
+
+    sp40 = *(f32*) (arg0 + 8) - temp_fs0;
+    sp3C = *(f32*) (arg0) -temp_ft4;
+    sp38 = *(f32*) (arg0 + 4) - temp_ft5;
+
+    if (((sp40 * temp_fv0) + ((temp_fa0 * sp3C) + (temp_fv1 * sp38))) > 0.0f) {
+        goto label;
+    }
+
+    sp1C = *(f32*) (arg0 + 0x68) - temp_fs0;
+    sp18 = *(f32*) (arg0 + 0x60) - temp_ft4;
+    sp14 = *(f32*) (arg0 + 0x64) - temp_ft5;
+
+    if (((sp1C * temp_fv0) + ((temp_fa0 * sp18) + (temp_fv1 * sp14))) > 0.0f) {
+        goto label;
+    }
+
+    temp_fa0 = temp_v0->unk78;
+    temp_fv1 = temp_v0->unk7C;
+    temp_fv0 = temp_v0->unk80;
+
+    sp4C = *(f32*) (arg0 + 0x28) - temp_fs0;
+    sp48 = *(f32*) (arg0 + 0x20) - temp_ft4;
+    sp44 = *(f32*) (arg0 + 0x24) - temp_ft5;
+
+    if (((sp4C * temp_fv0) + ((temp_fa0 * sp48) + (temp_fv1 * sp44))) < 0.0f) {
+        goto label;
+    }
+
+    sp28 = *(f32*) (arg0 + 0x88) - temp_fs0;
+    sp24 = *(f32*) (arg0 + 0x80) - temp_ft4;
+    sp20 = *(f32*) (arg0 + 0x84) - temp_ft5;
+
+    if (((sp28 * temp_fv0) + ((temp_fa0 * sp24) + (temp_fv1 * sp20))) < 0.0f) {
+        goto label;
+    }
+    if (((sp40 * temp_fv0) + ((temp_fa0 * sp3C) + (temp_fv1 * sp38))) > 0.0f) {
+        goto label;
+    }
+    if (((sp58 * temp_fv0) + ((temp_fa0 * sp54) + (temp_fv1 * sp50))) > 0.0f) {
+        goto label;
+    }
+    if (((sp1C * temp_fv0) + ((temp_fa0 * sp18) + (temp_fv1 * sp14))) > 0.0f) {
+        goto label;
+    }
+    if (((sp34 * temp_fv0) + ((temp_fa0 * sp30) + (temp_fv1 * sp2C))) > 0.0f) {
+        goto label;
+    }
+
+    temp_fv1 = temp_v0->unk70;
+    temp_fa0 = temp_v0->unk6C;
+    temp_fv0 = temp_v0->unk74;
+
+    if (((sp1C * temp_fv0) + ((temp_fa0 * sp18) + (temp_fv1 * sp14))) < 0.0f) {
+        goto label;
+    }
+    if (((sp28 * temp_fv0) + ((temp_fa0 * sp24) + (temp_fv1 * sp20))) < 0.0f) {
+        goto label;
+    }
+    if (((sp34 * temp_fv0) + ((temp_fa0 * sp30) + (temp_fv1 * sp2C))) < 0.0f) {
+        goto label;
+    }
+    if (((sp40 * temp_fv0) + ((temp_fa0 * sp3C) + (temp_fv1 * sp38))) > 0.0f) {
+        goto label;
+    }
+    if (((sp4C * temp_fv0) + ((temp_fa0 * sp48) + (temp_fv1 * sp44))) > 0.0f) {
+        goto label;
+    }
+    if (((sp58 * temp_fv0) + ((temp_fa0 * sp54) + (temp_fv1 * sp50))) > 0.0f) {
+    label:
+        var_v1 = (UnkStruct_8004B0F8_1*) arg0;
+        var_a2 = D_800D4840;
+
+        if (arg1 && arg1) {} // FAKE?
+
+        arg0 = D_800D48D0;
+
+        do {
+            temp_fa1 = var_a2[0].x;
+            temp_fa0 = var_a2[0].y;
+            temp_ft3 = var_a2[0].z;
+            var_a2 += 2;
+            var_v1 += 2;
+            var_v1[-2].unk0 =
+                (temp_v0->unk84 * temp_fa1) + (temp_v0->unk78 * temp_fa0) + (temp_v0->unk6C * temp_ft3) + temp_ft4;
+            var_v1[-2].unk4 =
+                (temp_v0->unk88 * temp_fa1) + (temp_v0->unk7C * temp_fa0) + (temp_v0->unk70 * temp_ft3) + temp_ft5;
+            var_v1[-2].unk8 =
+                (temp_v0->unk8C * temp_fa1) + (temp_v0->unk80 * temp_fa0) + (temp_v0->unk74 * temp_ft3) + temp_fs0;
+            temp_ft3 = var_a2[-1].x;
+            temp_fa0 = var_a2[-1].y;
+            temp_ft1 = var_a2[-1].z;
+            var_v1[-1].unk0 =
+                (temp_v0->unk84 * temp_ft3) + (temp_v0->unk78 * temp_fa0) + (temp_v0->unk6C * temp_ft1) + temp_ft4;
+            var_v1[-1].unk4 =
+                (temp_v0->unk88 * temp_ft3) + (temp_v0->unk7C * temp_fa0) + (temp_v0->unk70 * temp_ft1) + temp_ft5;
+            var_v1[-1].unk8 =
+                (temp_v0->unk8C * temp_ft3) + (temp_v0->unk80 * temp_fa0) + (temp_v0->unk74 * temp_ft1) + temp_fs0;
+        } while (arg0 != (s32) var_a2);
+    }
+}
+
+void func_80052480(s32 arg0, UnkStruct_80052480* arg1) {
     char pad[0x4];
     f32 ft2;
     f32 ft5;

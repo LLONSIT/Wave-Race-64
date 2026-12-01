@@ -56,12 +56,13 @@ Gfx* func_801E3EE0(Gfx* gfx, s32 type, s32 index, s32 x, s32 y, s32 arg5) {
     for (i = 0; i < loopCount; i++) {
         if (blockFlag) {
             gDPLoadTextureBlock(gfx++, msgPtr->textureDataPtr, G_IM_FMT_IA, G_IM_SIZ_8b, (u32) msgPtr->pixelWidth,
-                                (u32) height, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                                (u32) height, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
+                                G_TX_NOLOD);
         } else {
             gDPLoadTextureTile(gfx++, msgPtr->textureDataPtr + (u32) msgPtr->pixelWidth * (u32) height * i, G_IM_FMT_IA,
                                G_IM_SIZ_8b, (u32) msgPtr->pixelWidth, (u32) height, 0, 0,
-                               (u32) (msgPtr->pixelWidth - 1), (u32) (height - 1), 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK,
-                               G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                               (u32) (msgPtr->pixelWidth - 1), (u32) (height - 1), 0, G_TX_CLAMP, G_TX_CLAMP,
+                               G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
         }
         gSPScisTextureRectangle(gfx++, x << 2, (y + height * i) << 2, (x + msgPtr->pixelWidth) << 2,
                                 (y + height * i + height) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);

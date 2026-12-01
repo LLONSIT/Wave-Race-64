@@ -232,6 +232,7 @@ void func_8004DAF0(void*);
 s32 SysUtils_Round(f32 x);
 void func_801EE97C(Mtx*, f32, f32, f32); 
 Gfx* func_801E5554(Gfx*);
+void func_801E4C60(Mtx*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 // audio_general.c
 void func_800C3DE0(void);

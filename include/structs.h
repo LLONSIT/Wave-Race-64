@@ -3,6 +3,11 @@
 
 // TODO: Some lazy names here
 
+#define CALL_MAKE_MTX(dst, fr)                                                                                   \
+    func_801E4C60(dst, (f32) (fr)->unk6, (f32) (fr)->unk7, (f32) (fr)->unk8, (f32) (fr)->unk9, (f32) (fr)->unkA, \
+                  (f32) (fr)->unkB, (f32) (fr)->unk0, (f32) (fr)->unk2, (f32) (fr)->unk4, 1.0f)
+
+
 struct Mtx {
     s16 intarr[4][4];
     u16 fracarr[4][4];
