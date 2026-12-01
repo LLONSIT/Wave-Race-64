@@ -1461,9 +1461,67 @@ void func_800C3E6C(s32 arg0) {
     }
 }
 
-// https://decomp.me/scratch/ymeGg
-// problematic switch
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/audio/audio_general/func_800C3EF4.s")
+void func_800C3EF4(s32 arg0) {
+    s32 var_v1;
+    s32 sp24;
+
+    if ((arg0 < 2) && (arg0 >= -1)) {
+        var_v1 = 0;
+    } else {
+        if (arg0 >= 2) {
+            var_v1 = 2;
+        } else {
+            var_v1 = 1;
+            arg0 = -arg0;
+        }
+    }
+
+    if (D_800E7C94 != 7) {
+        return;
+    }
+
+    switch (var_v1) {
+        case 0:
+            if (D_801D7DC0 != 1) {
+                return;
+            }
+            sp24 = (gAudioRandom % 3) + 22;
+            break;
+
+        case 1:
+            if (arg0 >= 20) {
+                sp24 = 21;
+                var_v1 = 0;
+            } else {
+                sp24 = arg0;
+            }
+            break;
+
+        case 2:
+            if (arg0 >= 20) {
+                sp24 = 25;
+                var_v1 = 0;
+            } else {
+                sp24 = arg0;
+            }
+            break;
+    }
+
+    if ((D_801D7DC0 != 1) && (sp24 == 21)) {
+        return;
+    }
+    if ((D_801D7DF0[2] != 0) && (D_801D7DF0[1] > 80)) {
+        return;
+    }
+
+    AudioThread_QueueCmdS8(0x06000C02U, var_v1);
+    AudioThread_QueueCmdS8(0x06000C01U, sp24);
+    AudioThread_QueueCmdS8(0x06000C00U, 0x7EU);
+
+    D_801D7DF0[0] = sp24;
+    D_801D7DF0[1] = 85;
+    D_801D7DF0[2] = 50;
+}
 
 void func_800C4078(void) {
     AudioThread_QueueCmdS8(0x06000B00U, 0);
