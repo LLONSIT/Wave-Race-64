@@ -1283,23 +1283,16 @@ void func_80085408(void) {
     }
 }
 
-/*
- * Scratch: https://decomp.me/scratch/c7EJc
- * Score: 105 (99.62&)
- */
-// Regalloc :(
-#ifdef NON_MATCHING
 void func_80085510(void) {
     f32 sp4C;
     f32 sp48;
     f32 sp44;
     f32 sp40;
-    f32 var_f2;
-    f32 temp_f0;
-    f32 temp_f18;
-    f32 var_f0;
-    f32 var_f12;
     f32 temp;
+    f32 scale;
+    f32 result;
+    f32 absv;
+    f32 cross;
 
     if (D_800DAB68 != 0) {
         func_80083FBC();
@@ -1320,89 +1313,69 @@ void func_80085510(void) {
 
     Math_Normalize_VectorComponents(&sp44, &sp40);
 
-    var_f0 = (sp4C * sp44) + (sp48 * sp40);
-    if (var_f0 < 0.15) {
+    if (((sp4C * sp44) + (sp48 * sp40)) < 0.15) {
         D_801C3C58->unk8C = 0;
-        var_f0 = (sp4C * sp44) + (sp48 * sp40);
     }
+    temp = (sp4C * sp44) + (sp48 * sp40);
+    scale = (D_801C3C58->unk64 * 70.0f) / D_801C3C50->unkBB8;
+    D_801C3C58->unk68 = temp;
 
-    // temp_f18 = ((D_801C3C58->pad54 * 70.0f) / D_801C3C50->unkBB8);
-
-    var_f12 = var_f0;
-    D_801C3C58->pad58 = var_f0;
-
-    temp = ((D_801C3C58->unkD4 * sp4C) - (sp48 * D_801C3C58->unkD0));
-
-    if ((temp * var_f12) < 0.0f) {
-
-        sp4C = 0.0f;
+    cross = (D_801C3C58->unkD4 * sp4C) - (sp48 * D_801C3C58->unkD0);
+    if ((temp * cross) < 0.0f) {
         D_801C3C50->unkB53 = 0;
-
+        result = 0.0f;
+    } else if (0.5f < (ABS(temp))) {
+        if (temp < 0.0f) {
+            result = (s32) scale;
+            D_801C3C50->unkB53 = -0x2A;
+        } else {
+            result = (s32) (-1.0f * scale);
+            D_801C3C50->unkB53 = -0x2A;
+        }
+    } else if (0.05f < ((temp) >= 0.0f ? (temp) : -(temp))) {
+        if (temp < 0.0f) {
+            absv = (-1.0f * temp) / 0.5f;
+            result = (s32) (absv * scale);
+            D_801C3C50->unkB53 = (absv * -35.0f);
+        } else {
+            absv = temp / 0.5f;
+            result = (s32) (-scale * absv);
+            D_801C3C50->unkB53 = (absv * -35.0f);
+        }
     } else {
-        if (ABS(var_f12) > 0.5f) {
-            if (var_f12 < 0) {
-                sp4C = (s32) temp_f18;
-                D_801C3C50->unkB53 = -0x2A;
-            } else {
-                sp4C = (s32) (-1.0f * temp_f18);
-                D_801C3C50->unkB53 = -0x2A;
-            }
-        } else {
-            temp = ABS(var_f12);
-            if (temp > 0.05f) {
-                if (var_f12 < 0) {
-                    var_f0 = (-1.0f * var_f12) / 0.5f;
-                    sp4C = (s32) (var_f0 * temp_f18);
-                    D_801C3C50->unkB53 = (s32) (var_f0 * -35.0f);
-                } else {
-                    temp = var_f12 / 0.5f;
-                    sp4C = (s32) (-temp_f18 * temp);
-                    D_801C3C50->unkB53 = (u8) (s32) (temp * -35.0f);
-                }
-            } else {
-                sp4C = 0.0f;
-                D_801C3C50->unkB53 = 0;
-            }
-        }
+        D_801C3C50->unkB53 = 0;
+        result = 0.0f;
     }
+
     if (D_801C3C58->unk40 != 0) {
-        if (var_f0 < 0) {
-            sp4C = 70.0f;
+        if (temp < 0.0f) {
+            result = 70.0f;
         } else {
-            sp4C = -70.0f;
+            result = -70.0f;
         }
     }
 
-    if (sp4C > 70.0f) {
-        sp4C = 70.0f;
+    if (70.0f < result) {
+        result = 70.0f;
     }
-    if (sp4C < -70.0f) {
-        sp4C = -70.0f;
-    }
-    var_f12 = sp4C - D_801C3C50->unkB52;
-
-    if (var_f12 > 35.0f) {
-        D_801C3C50->unkB52 = D_801C3C50->unkB52 + 0x23;
-        var_f12 = sp4C - D_801C3C50->unkB52;
+    if (result < -70.0f) {
+        result = -70.0f;
     }
 
-    if (var_f12 < -35.0f) {
+    if (35.0f < (result - D_801C3C50->unkB52)) {
+        D_801C3C50->unkB52 += 0x23;
+    }
+    if ((result - D_801C3C50->unkB52) < -35.0f) {
         D_801C3C50->unkB52 -= 0x23;
-        var_f12 = sp4C - D_801C3C50->unkB52;
     }
-
-    var_f0 = D_801C3C50->unkB52;
-
-    if ((var_f0 <= sp4C ? var_f12 : -var_f12) <= 35.0f) {
-        D_801C3C50->unkB52 = (s8) (s32) sp4C;
+    if ((ABS(result - D_801C3C50->unkB52)) <= 35.0f) {
+        D_801C3C50->unkB52 = result;
     }
 
     func_80085964();
-    D_801C3C58->unkA8 = (s32) D_801C3C50->unkB52;
+
+    D_801C3C58->unkA8 = D_801C3C50->unkB52;
 }
-#else
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_3AC00/func_80085510.s")
-#endif
 
 void func_80085964(void) {
     if ((D_801C3C58->unk90 >= 0x32) &&
