@@ -1494,8 +1494,213 @@ void func_800C37D4(s32 arg0) {
     func_800C377C(arg0);
 }
 
-// chonker
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/audio/audio_general/AudioGeneral_PlaySound.s")
+void AudioGeneral_PlaySound(s32 arg0, s32 arg1) {
+    s32 var_v1;
+    s32 var_a0;
+    s32 sp18;
+    s32 temp_v0;
+    u32 var_a1;
+    s32 var_v0;
+
+    if (D_800E7C94 != 7) {
+        switch (arg0) {
+            case 0xA:
+            case 0x21:
+            case 0x26:
+            case 0x27:
+            case 0x28:
+                temp_v0 = arg1 & 0x80;
+            case 0x29:
+            case 0x35:
+                return;
+        }
+    }
+
+    if ((D_801D7DC0 != 3) && ((arg0 == 0x28) || (arg0 == 0x29))) {
+        if ((D_801D7DF8[4] != 0) && ((arg1 & 0x80) == 0) && (arg1 & 0xF)) {
+            arg0 = 1;
+        }
+        if ((D_801D7E00[4] != 0) && ((arg1 & 0x80) == 0x80) && (arg1 & 0xF)) {
+            arg0 = 1;
+        }
+    }
+
+    sp18 = arg0 ^ 0;
+    AudioThread_QueueCmdS8(0x06000F00U, (s8) sp18);
+
+    if ((D_800E7C94 == 7) && (D_800E7CB8 == 0)) {
+        if (sp18 == 0x23) {
+            D_800E7CD8 = 0xA;
+            D_800E7CD4 = 0xB4;
+            D_800E7CA0 = 1;
+            D_800E7CE8 = 0x140;
+        }
+        if (sp18 == 0x21) {
+            D_800E7CE8 = 0xA0;
+        }
+    }
+
+    switch (sp18) {
+        case 0x21:
+            func_800C1EB8(0x12);
+            if (D_801D7DC0 == 2) {
+                if ((arg1 & 1) == 1) {
+                    var_a0 = 0x3D;
+                    AudioThread_QueueCmdS8(0x06000F00U, 0x39);
+                } else if ((arg1 & 2) == 2) {
+                    var_a0 = 0x2E;
+                } else {
+                    var_v1 = gAudioRandom;
+                    var_a0 = (var_v1 & 1) + 0x3E;
+                }
+                func_800C33C8(var_a0, 0x1E, 0x64, 0x28);
+                return;
+            }
+
+            temp_v0 = arg1 & 0x80;
+            if (D_801D7DC0 == 1) {
+                if ((temp_v0 != 0) && (D_800E7CA8 == 0)) {
+                    if (D_800E7C98 != 0) {
+                        func_800C15C8(0x1A, 0);
+                        AudioGeneral_DisableSeqPlayer2(0xA);
+                        D_800E7CEC = 0x12;
+                    }
+                    D_800E7CA8 = 1;
+                    func_800C33C8(0x3B, 0x10, 0x64, 0x28);
+                    return;
+                }
+                return;
+            }
+
+            if (temp_v0 != 0) {
+                if (D_800E7C98 != 0) {
+                    func_800C15C8(0x1A, 0);
+                    AudioGeneral_DisableSeqPlayer2(0xA);
+                    D_800E7CEC = 0x12;
+                }
+                temp_v0 = D_801D7DF8[2];
+                if (temp_v0 == 0) {
+                    var_a0 = 0x39;
+                } else if (temp_v0 == 4) {
+                    var_a0 = 0x3A;
+                } else {
+                    var_a0 = 0x3B;
+                }
+                var_v1 = 0;
+                var_a1 = 0x10;
+                if ((arg1 & 1) == 1) {
+                    AudioThread_QueueCmdS8(0x06000F00U, 0x39);
+                }
+            } else if (arg1 == 1) {
+                var_a0 = 0x3D;
+                var_a1 = 0x1E;
+                var_v1 = 0;
+                AudioThread_QueueCmdS8(0x06000F00U, 0x39);
+            } else {
+                var_v1 = gAudioRandom & 1;
+                temp_v0 = D_801D7DF8[2];
+                if (temp_v0 == 0) {
+                    var_a0 = 0x2D;
+                } else if (temp_v0 == 3) {
+                    var_a0 = 0x30;
+                } else {
+                    var_a0 = (D_801D7DF8[0] != 0) ? 0x33 : 0x36;
+                }
+                var_a1 = 0x1E;
+            }
+            func_800C33C8(var_a0 + var_v1, var_a1, 0x64, 0x32);
+            D_801D7DF8[0] = 0;
+            D_801D7DF8[3] = D_801D7DF8[2];
+            break;
+
+        case 0x26:
+        case 0x27:
+            if (((D_801D7DF8[4] != 5) && ((arg1 & 0x80) == 0)) || ((D_801D7E00[4] != 5) && ((arg1 & 0x80) == 0x80))) {
+                var_v1 = gAudioRandom;
+                var_v1 &= 3;
+                func_800C3320(var_v1 + 0x61, 0xA, 0x14);
+                return;
+            }
+            break;
+
+        case 0x1:
+        case 0x28:
+        case 0x29:
+            temp_v0 = arg1 & 0x80;
+            var_v0 = arg1 & 0xF;
+            switch (temp_v0) {
+                case 0:
+                    D_801D7DF8[0] = 1;
+                    D_801D7DF8[1] = 1;
+                    break;
+                case 0x80:
+                    D_801D7E00[0] = 1;
+                    D_801D7E00[1] = 1;
+                    break;
+            }
+            switch (var_v0) {
+                case 0:
+                    var_a0 = 0x22;
+                    break;
+                case 1:
+                    var_a0 = 0x19;
+                    break;
+                case 2:
+                    var_a0 = 0x1A;
+                    break;
+                default:
+                    var_a0 = (gAudioRandom & 1) + 0x1B;
+                    break;
+            }
+            func_800C33C8(var_a0, 0x19, 0x28, 0x28);
+            return;
+
+        case 0xA:
+            temp_v0 = arg1 & 0xF;
+            if (D_801D7DC4 == 0) {
+                var_v0 = 8;
+            } else {
+                var_v0 = 4;
+            }
+            if (var_v0 == temp_v0) {
+                if ((arg1 & 0x80) == 0) {
+                    var_a0 = (gAudioRandom & 1) + 0x1D;
+                } else {
+                    var_a0 = 0x20;
+                }
+                func_800C3320(var_a0, 0x14, 0x28);
+            }
+            break;
+
+        case 0x22:
+            func_800C3320(arg1 + 0xA, 0x5A, 1);
+            break;
+
+        case 0x23:
+            func_800C3320(0xA, 0x64, 0x3C);
+            break;
+
+        case 0x2D:
+            func_800C32A0(0, 0x7F, 0x14);
+            break;
+
+        case 0x33:
+            var_v1 = gAudioRandom;
+            var_v1 &= 1;
+            func_800C3408(var_v1 + 0x40, 0x18, 0x14);
+            break;
+
+        case 0x35:
+            D_800E7CF4++;
+            D_800E7CF0 = 0x64;
+            if ((D_800E7CF4 == 4) || (D_800E7CF4 == 0xC)) {
+                var_v1 = gAudioRandom;
+                var_v1 &= 1;
+                func_800C32A0(var_v1 + 0x17, 0x7F, 0x3C);
+            }
+            break;
+    }
+}
 
 void func_800C3DE0(void) {
     AudioGeneral_PlaySound(0x20, 0);
